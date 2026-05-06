@@ -407,7 +407,7 @@
     </div>
 
     <script type="module">
-        import { prepareWithSegments, layoutNextLine } from 'https://cdn.jsdelivr.net/npm/@chenglou/pretext/+esm';
+        import { prepareWithSegments, layoutNextLineRange } from 'https://cdn.jsdelivr.net/npm/@chenglou/pretext/+esm';
 
         const USERNAME = 'SOUMILCHANDRA';
         const GITHUB_COLORS = {
@@ -518,11 +518,11 @@
             let lines = [];
             
             while (true) {
-                const line = layoutNextLine(prepared, cursor, maxWidth);
-                if (!line) break;
+                const range = layoutNextLineRange(prepared, cursor, maxWidth);
+                if (!range) break;
                 
-                lines.push(line.text);
-                cursor = line.end;
+                lines.push(text.slice(range.startOffset, range.endOffset));
+                cursor = range.nextCursor;
             }
 
             elements.heroTitle.innerHTML = lines.map((line, i) => `
@@ -558,6 +558,18 @@
             requestAnimationFrame(update);
         }
 
+        function getRelativeTime(date) {
+            const now = new Date();
+            const diff = now - date;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (days < 1) return 'Today';
+            if (days < 7) return `${days} days ago`;
+            if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
+            if (days < 365) return `${Math.floor(days / 30)} months ago`;
+            return `${Math.floor(days / 365)} years ago`;
+        }
+
         function renderRepos(repos) {
             elements.repoGrid.innerHTML = '';
             
@@ -578,25 +590,28 @@
                 let clampedLines = [];
                 
                 for (let j = 0; j < maxLines; j++) {
-                    const line = layoutNextLine(prepared, cursor, maxWidth);
-                    if (!line) break;
+                    const range = layoutNextLineRange(prepared, cursor, maxWidth);
+                    if (!range) break;
                     
-                    clampedLines.push(line.text);
-                    cursor = line.end;
+                    clampedLines.push(desc.slice(range.startOffset, range.endOffset));
+                    cursor = range.nextCursor;
                 }
 
-                if (layoutNextLine(prepared, cursor, maxWidth)) {
+                if (layoutNextLineRange(prepared, cursor, maxWidth)) {
                     if (clampedLines.length > 0) {
                         clampedLines[clampedLines.length - 1] = clampedLines[clampedLines.length - 1].trim().replace(/[,.!?:;]$/, '') + '...';
                     }
                 }
 
-                const lastUpdated = new Date(repo.updated_at).toLocaleDateString(undefined, { 
-                    month: 'short', day: 'numeric', year: 'numeric' 
-                });
+                const updatedDate = new Date(repo.updated_at);
+                const relativeTime = getRelativeTime(updatedDate);
+                const isActive = (new Date() - updatedDate) < (30 * 24 * 60 * 60 * 1000);
 
                 card.innerHTML = `
-                    <div class="repo-name">${repo.name}</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="repo-name">${repo.name}</div>
+                        ${isActive ? '<div style="font-size: 0.65rem; padding: 2px 6px; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; color: #10b981;">Active</div>' : ''}
+                    </div>
                     <div class="repo-desc" style="font-style: ${repo.description ? 'normal' : 'italic'}">${clampedLines.join(' ')}</div>
                     <div class="repo-meta">
                         ${repo.language ? `
@@ -607,7 +622,7 @@
                         ` : ''}
                         <div>⭐ ${repo.stargazers_count}</div>
                         <div>🍴 ${repo.forks_count}</div>
-                        <div style="margin-left: auto;">${lastUpdated}</div>
+                        <div style="margin-left: auto;">${relativeTime}</div>
                     </div>
                 `;
                 elements.repoGrid.appendChild(card);
