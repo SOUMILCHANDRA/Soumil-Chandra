@@ -1,0 +1,115 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "Soumil Chandra Portfolio",
+      "file_type": "document",
+      "source_file": "index.html",
+      "id": "soumil_chandra_portfolio",
+      "community": 0,
+      "norm_label": "soumil chandra portfolio"
+    },
+    {
+      "label": "@chenglou/pretext",
+      "file_type": "rationale",
+      "source_file": "index.html",
+      "id": "pretext_library",
+      "community": 0,
+      "norm_label": "@chenglou/pretext"
+    },
+    {
+      "label": "GitHub API Integration",
+      "file_type": "rationale",
+      "source_file": "index.html",
+      "id": "github_api",
+      "community": 0,
+      "norm_label": "github api integration"
+    },
+    {
+      "label": "Skeleton Loading Patterns",
+      "file_type": "rationale",
+      "source_file": "index.html",
+      "id": "skeleton_loading",
+      "community": 0,
+      "norm_label": "skeleton loading patterns"
+    },
+    {
+      "label": "Responsive Grid Layout",
+      "file_type": "rationale",
+      "source_file": "index.html",
+      "id": "responsive_layout",
+      "community": 0,
+      "norm_label": "responsive grid layout"
+    },
+    {
+      "label": "Design System (CSS Variables)",
+      "file_type": "rationale",
+      "source_file": "index.html",
+      "id": "css_variables",
+      "community": 0,
+      "norm_label": "design system (css variables)"
+    },
+    {
+      "label": "Dynamic Counter Animation",
+      "file_type": "rationale",
+      "source_file": "index.html",
+      "id": "animate_counter",
+      "community": 0,
+      "norm_label": "dynamic counter animation"
+    }
+  ],
+  "links": [
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source": "soumil_chandra_portfolio",
+      "target": "pretext_library"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source": "soumil_chandra_portfolio",
+      "target": "github_api"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source": "soumil_chandra_portfolio",
+      "target": "skeleton_loading"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source": "soumil_chandra_portfolio",
+      "target": "responsive_layout"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source": "soumil_chandra_portfolio",
+      "target": "css_variables"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source": "soumil_chandra_portfolio",
+      "target": "animate_counter"
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "b4676e483a5e2c23c34e4398f6cac1b422299776"
+}
